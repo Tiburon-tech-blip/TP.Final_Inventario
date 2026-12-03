@@ -157,6 +157,12 @@ Windows CMD:
 .venv\Scripts\activate.bat
 ```
 
+Git Bash en Windows:
+
+```bash
+source .venv/Scripts/activate
+```
+
 Linux o macOS:
 
 ```bash
