@@ -102,9 +102,6 @@ Proyecto_tp_Final_Inventario/
 ├── run_gui.py
 ├── requirements.txt
 ├── .gitignore
-├── DETALLE_Y_COMPARACION.md
-├── COMPARACION_CODIGO.diff
-└── Estructura.png
 ```
 
 Los archivos `__init__.py` y los directorios `__pycache__` no se muestran en este esquema para mantenerlo legible.
@@ -172,7 +169,6 @@ source .venv/bin/activate
 ### 4. Instalar las dependencias
 
 ```bash
-python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
