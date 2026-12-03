@@ -1,0 +1,58 @@
+import sqlite3
+from typing import List, Optional
+
+
+class ProductModel:
+    @staticmethod
+    def get_all(conn: sqlite3.Connection) -> List[sqlite3.Row]:
+        return conn.execute(
+            "SELECT id, name, price, stock FROM products ORDER BY id DESC"
+        ).fetchall()
+
+    @staticmethod
+    def search_by_name(conn: sqlite3.Connection, name: str) -> List[sqlite3.Row]:
+        """Busca por coincidencia parcial del nombre (LIKE %texto%)."""
+        return conn.execute(
+            """
+            SELECT id, name, price, stock
+            FROM products
+            WHERE name LIKE ? COLLATE NOCASE
+            ORDER BY name COLLATE NOCASE, id
+            LIMIT 50
+            """,
+            (f"%{name.strip()}%",),
+        ).fetchall()
+
+    @staticmethod
+    def get_by_id(conn: sqlite3.Connection, product_id: int) -> Optional[sqlite3.Row]:
+        return conn.execute(
+            "SELECT id, name, price, stock FROM products WHERE id = ?",
+            (product_id,),
+        ).fetchone()
+
+    @staticmethod
+    def create(conn: sqlite3.Connection, name: str, price: float, stock: int) -> int:
+        cursor = conn.cursor()
+        cursor.execute(
+            "INSERT INTO products (name, price, stock) VALUES (?, ?, ?)",
+            (name, price, stock),
+        )
+        conn.commit()
+        return cursor.lastrowid
+
+    @staticmethod
+    def update(conn: sqlite3.Connection, product_id: int, name: str, price: float, stock: int) -> bool:
+        cursor = conn.cursor()
+        cursor.execute(
+            "UPDATE products SET name = ?, price = ?, stock = ? WHERE id = ?",
+            (name, price, stock, product_id),
+        )
+        conn.commit()
+        return cursor.rowcount > 0
+
+    @staticmethod
+    def delete(conn: sqlite3.Connection, product_id: int) -> bool:
+        cursor = conn.cursor()
+        cursor.execute("DELETE FROM products WHERE id = ?", (product_id,))
+        conn.commit()
+        return cursor.rowcount > 0
